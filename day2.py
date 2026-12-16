@@ -41,6 +41,7 @@ def part2(program: str):
         )
         order.append(furthest)
         instructions.remove(furthest)
+        pos = POSITIONS[furthest]
 
     counts = Counter(program)
     dist = 0
