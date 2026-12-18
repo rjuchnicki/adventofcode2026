@@ -2,12 +2,12 @@ from collections import Counter
 from math import prod
 
 
-def part1(ids: list[int]):
+def part1(ids: list[int]) -> int:
     c = Counter(ids)
     return prod(i for i, _ in c.most_common(3))
 
 
-def part2(ids: list[int]):
+def part2(ids: list[int]) -> int:
     c = Counter(ids)
     return prod(i for i, _ in c.most_common()[:-4:-1])
 

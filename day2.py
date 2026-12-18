@@ -10,14 +10,14 @@ POSITIONS = {
 }
 
 
-def get_distance(pos: int, next_pos: int):
+def get_distance(pos: int, next_pos: int) -> int:
     if next_pos <= pos:
         return (6 - pos) + next_pos
     else:
         return next_pos - pos
 
 
-def part1(program: str):
+def part1(program: str) -> int:
     dist = 0
     pos = 1
     for p in program:
@@ -28,7 +28,7 @@ def part1(program: str):
     return dist
 
 
-def part2(program: str):
+def part2(program: str) -> int:
     # For the instruction characters that appear in our program, determine the order they should be rearranged in
     # to maximize distance.
     instructions = set(program)
