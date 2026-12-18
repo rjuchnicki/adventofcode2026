@@ -59,10 +59,8 @@ if __name__ == "__main__":
     with open("data/day2.txt") as f:
         program = f.read().strip()
 
-    # Expected 16
-    print(part1("obbvb"))
-    print(part1(program))
+    assert part1("obbvb") == 16
+    assert part2("vrvbvg") == 33
 
-    # Expected 33
-    print(part2("vrvbvg"))
+    print(part1(program))
     print(part2(program))
