@@ -20,15 +20,16 @@ def part1(grid: list[str]) -> int:
 def part2(grid: list[str]) -> int:
     squares = 0
 
-    for i in range(len(grid)):
-        for j in range(len(grid[0])):
-            print(i, j)
-            for width in range(1, min(len(grid), len(grid[0]))):
+    rows, cols = len(grid), len(grid[0])
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] != "#":
+                continue
+
+            for width in range(1, min(rows, cols)):
                 for k in range(width):
                     if all(
-                        0 <= x < len(grid)
-                        and 0 <= y < len(grid[0])
-                        and grid[x][y] == "#"
+                        0 <= x < rows and 0 <= y < cols and grid[x][y] == "#"
                         for x, y in (
                             (i, j),
                             (i + width - k, j + k),
