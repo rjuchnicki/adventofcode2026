@@ -44,6 +44,37 @@ def part2(grid: list[str]) -> int:
     return squares
 
 
+def get_trees(grid: list[str]) -> set[tuple[int, int]]:
+    return {
+        (i, j)
+        for i in range(len(grid))
+        for j in range(len(grid[0]))
+        if grid[i][j] == "#"
+    }
+
+
+def corner_only_checking(
+    grid: list[str], rotation_allowed: bool = False
+) -> int:
+    squares = 0
+    trees = get_trees(grid)
+    for row, col in trees:
+        for row2, col2 in trees:
+            dr, dc = row2 - row, col2 - col
+            # We want: tree is not the same and the edge points down and to the right or just right.
+            if not (dr >= 0 and dc > 0):
+                continue
+            elif not rotation_allowed and dr != 0:
+                continue
+
+            tree3 = (row2 + dc, col2 - dr)
+            tree4 = (row + dc, col - dr)
+            if tree3 in trees and tree4 in trees:
+                squares += 1
+
+    return squares
+
+
 if __name__ == "__main__":
     with open("data/day3.txt") as f:
         grid = [l.strip() for l in f.readlines()]
@@ -67,3 +98,6 @@ if __name__ == "__main__":
 
     print(part1(grid))
     print(part2(grid))
+
+    print(corner_only_checking(grid))
+    print(corner_only_checking(grid, rotation_allowed=True))
