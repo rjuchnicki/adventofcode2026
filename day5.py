@@ -16,6 +16,8 @@ def apply_op(input: int, op: str) -> int:
         return int(f"{input:o}")
     elif m := re.fullmatch(r"\[bksp\]", op):
         return input // 10
+    else:
+        raise ValueError(f"Invalid operation: {op}")
 
 
 def part1(ops: list[str]) -> int:
@@ -48,8 +50,11 @@ if __name__ == "__main__":
     with open("data/day5.txt") as f:
         ops = f.read().strip().split(" ")
 
-    assert part1("[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ")) == 4268
-    assert part2("[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ")) == 35332647
+    sample_input: list[str] = list(
+        "[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ")
+    )
+    assert part1(sample_input) == 4268
+    assert part2(sample_input) == 35332647
 
     print(part1(ops))
     print(part2(ops))
