@@ -49,3 +49,4 @@ if __name__ == "__main__":
 
     print(part1(barcodes))
     print(part2(barcodes))
+d
