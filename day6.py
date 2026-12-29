@@ -13,7 +13,9 @@ def build_adjacency_list(connections: list[str]) -> defaultdict[str, list[str]]:
     return adjacency
 
 
-def part1(connections: list[str]) -> str:
+def get_corners_distances(
+    connections: list[str],
+) -> tuple[list[str], defaultdict[str, list[int]]]:
     adjacency = build_adjacency_list(connections)
     corners = [k for k, v in adjacency.items() if len(v) == 2]
 
@@ -31,6 +33,10 @@ def part1(connections: list[str]) -> str:
                 q.append((neighbor, dist + 1))
                 visited.add(neighbor)
 
+    return corners, distances
+
+
+def part1(distances: defaultdict[str, list[int]]) -> str:
     for node, dists in distances.items():
         if all(d == dists[0] for d in dists):
             return node
@@ -42,18 +48,17 @@ if __name__ == "__main__":
     with open("data/day6.txt") as f:
         connections = [l.strip() for l in f.readlines()]
 
-    assert (
-        part1(
-            [
-                "7-8",
-                "6-9,8",
-                "1-4,6",
-                "5-7,6,2",
-                "9-2,4",
-                "3-1",
-                "8-3",
-            ]
-        )
-    ) == "6"
+    sample_input = [
+        "7-8",
+        "6-9,8",
+        "1-4,6",
+        "5-7,6,2",
+        "9-2,4",
+        "3-1",
+        "8-3",
+    ]
+    sample_corners, sample_distances = get_corners_distances(sample_input)
+    assert (part1(sample_distances)) == "6"
 
-    print(part1(connections))
+    corners, distances = get_corners_distances(connections)
+    print(part1(distances))
